@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="robots" content="{{robots}}">
+<meta name="theme-color" content="#0b1d4d">
+<link rel="canonical" href="{{canonical}}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Doctor at Home Delhi"><meta property="og:locale" content="en_IN"><meta property="og:title" content="{{title}}"><meta property="og:description" content="{{description}}"><meta property="og:url" content="{{canonical}}"><meta property="og:image" content="{{ogImage}}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+{{{jsonld}}}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{{asset.css}}}">
+{{{themeStyle}}}
+<script src="{{{asset.boot}}}"></script>
+</head>
+<body class="{{bodyClass}}">
+{{{banner}}}
+<div id="prog"></div>
+{{#if preloader}}{{> preloader}}{{/if}}
+{{> header}}
+{{> mobile-menu}}
+<main id="top">
+{{{main}}}
+</main>
+{{> footer}}
+{{> sticky-bar}}
+{{#if popup}}{{> popup}}{{/if}}
+<script src="{{{asset.main}}}" defer></script>
+{{#if popup}}<script src="{{{asset.popup}}}" defer></script>{{/if}}
+</body>
+</html>

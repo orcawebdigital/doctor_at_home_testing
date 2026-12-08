@@ -1,0 +1,44 @@
+# Render Blueprint: Dashboard > New > Blueprint > pick this repo.
+services:
+  - type: web
+    name: doctor-at-home-delhi
+    runtime: node
+    plan: starter            # a persistent disk needs a paid plan (free plans lose data on every restart)
+    region: singapore        # closest to Delhi
+    buildCommand: echo "no build step - zero dependencies"
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: TRUST_PROXY       # Vercel -> Render = 2 proxies in front of the app
+        value: "2"
+      - key: SITE_URL          # your PUBLIC Vercel domain, e.g. https://doctorathomedelhi.in
+        sync: false
+      - key: ALLOWED_ORIGINS   # optional extra domains, comma separated (e.g. the *.vercel.app address)
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD    # choose a strong one (10+ chars, letters + numbers)
+        sync: false
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "465"
+      - key: SMTP_SECURE
+        value: "1"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_FROM
+        sync: false

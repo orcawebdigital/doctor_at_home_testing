@@ -1,0 +1,16 @@
+{
+  "name": "doctor-at-home-delhi",
+  "version": "2.0.0",
+  "description": "Doctor at Home Delhi - website + admin panel (Node.js, zero dependencies)",
+  "main": "server.js",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test test/*.test.js",
+    "reset-password": "node scripts/reset-password.js",
+    "migrate-php": "node scripts/migrate-php-data.js"
+  },
+  "license": "UNLICENSED"
+}
